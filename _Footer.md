@@ -1,1 +1,6 @@
-![](deepseek_mermaid_20250705_fb3e79.mermaid)
+sequenceDiagram
+    UBA-DS->>Kinesis: Raw alerts
+    Kinesis->>Splunk: CEF Format
+    Kinesis->>QRadar: LEEF Format
+    Kinesis->>Elastic: JSON
+    Kinesis->>S3: Archival (Parquet)
